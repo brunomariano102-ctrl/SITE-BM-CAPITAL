@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { preDiagnosisCallToAction } from "../../lib/brand";
 
-import { CallbackDialog } from "./callback-dialog";
 export function Hero() {
   return (
     <div className="hero" id="inicio">
@@ -30,7 +29,6 @@ export function Hero() {
             </a>
           </div>
           <p id="hero-whatsapp-flow">Preencha o pré-diagnóstico e continue o atendimento com a BM pelo WhatsApp.</p>
-          <CallbackDialog />
         </div>
         <figure className="hero-visual">
           <Image

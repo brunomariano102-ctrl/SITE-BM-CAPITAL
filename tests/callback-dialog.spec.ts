@@ -1,18 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("checklist gratuito: abre na chegada, fecha e pode ser reaberto", async ({ page }) => {
-  await page.route("https://docs.google.com/forms/**", route =>
-    route.fulfill({ contentType: "text/html", body: "<p>Formulário de teste</p>" }),
-  );
+test("checklist pausado: home sem chamada, popup ou iframe de captação", async ({ page }) => {
   await page.goto("/");
-  const dialog = page.getByRole("dialog", { name: "Checklist gratuito da BM Capital" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator("iframe")).toHaveAttribute("src", /embedded=true/);
-  await dialog.getByRole("button", { name: "Fechar cadastro" }).click();
-  await expect(dialog).toBeHidden();
-
+  await expect(page.getByRole("dialog", { name: "Checklist gratuito da BM Capital" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Quero meu checklist" })).toHaveCount(0);
+  await expect(page.locator('iframe[src*="1FAIpQLSeBWMiKoO"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="1FAIpQLSeBWMiKoO"]')).toHaveCount(0);
   await page.reload();
-  await expect(dialog).toBeHidden();
-  await page.getByRole("button", { name: "Quero meu checklist" }).click();
-  await expect(dialog).toBeVisible();
+  await expect(page.getByRole("button", { name: "Quero meu checklist" })).toHaveCount(0);
 });
