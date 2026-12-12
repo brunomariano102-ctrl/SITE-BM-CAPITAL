@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { dattaListener } from "../../lib/measurement/client";
 import styles from "./datta-form.module.css";
 
 const DATTA_EMBED_URL =
@@ -42,6 +43,14 @@ function createEmbedUrl() {
 
 export function DattaForm() {
   const [embedUrl, setEmbedUrl] = useState<string | null>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!frame.current) return;
+    const listener = dattaListener(frame.current, new URL(DATTA_EMBED_URL));
+    window.addEventListener("message", listener);
+    return () => window.removeEventListener("message", listener);
+  }, [embedUrl]);
+
 
   useEffect(() => {
     setEmbedUrl(createEmbedUrl());
@@ -50,7 +59,7 @@ export function DattaForm() {
   return (
     <div className={styles.embed}>
       {embedUrl ? (
-        <iframe
+        <iframe ref={frame}
           className={styles.frame}
           title="Formulário para solicitar contato da BM Capital"
           src={embedUrl}

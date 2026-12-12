@@ -7,14 +7,15 @@ declare global {
   interface Window { dataLayer?: unknown[]; fbq?: Pixel; _fbq?: Pixel; }
 }
 const campaignPath = "/campanhas/consorcios";
-const knownPaths = new Set(["/", "/privacidade", "/cookies", campaignPath,
+const housingPath = "/saindo-do-aluguel-com-consorcio";
+const knownPaths = new Set([housingPath, "/", "/privacidade", "/cookies", campaignPath,
   ...["consorcios", "credito", "seguros", "investimentos", "planejamento"].map(s => `/solucoes/${s}`)]);
 const enabled = process.env.NEXT_PUBLIC_MEASUREMENT_ENABLED === "true";
 const testModeRequested = process.env.NEXT_PUBLIC_MEASUREMENT_TEST_MODE === "true";
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "";
 const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 // Financial-service custom events await a separate review in Meta Events Manager.
-// PageView is the only Meta event released in this activation.
+// The standard Lead event is limited to confirmed Datta submissions.
 const metaFunnelEnabled = process.env.NEXT_PUBLIC_META_FUNNEL_ENABLED === "true";
 const gaId = process.env.NEXT_PUBLIC_GA4_ID || "";
 const origin = "https://www.solucoesbmcapital.com.br";
@@ -128,4 +129,20 @@ export function trackPage() {
   lastPage = key;
   trackEvent("bm_page_view");
   if (location.pathname === campaignPath) trackEvent("bm_campaign_view");
+}
+
+export function dattaListener(frame: HTMLIFrameElement, form: URL) {
+  const id = form.pathname.split("/").pop();
+  let completed = false;
+  return (event: MessageEvent) => {
+    if (completed || !frame.contentWindow || event.source !== frame.contentWindow ||
+        event.origin !== form.origin || event.data?.type !== "datta:form:submit" ||
+        (event.data.formId != null && event.data.formId !== id)) return;
+    completed = true;
+    if (location.pathname !== housingPath || !permittedEnvironment() || suspended ||
+        !readPreferences()?.advertising || !safeReferrer() || !/^\d{8,20}$/.test(pixelId) ||
+        !document.getElementById("bm-meta-pixel") || !window.fbq) return;
+    prepareUrl();
+    window.fbq("trackSingle", pixelId, "Lead");
+  };
 }

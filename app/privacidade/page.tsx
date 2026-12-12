@@ -164,7 +164,7 @@ export default function Privacidade() {
         O Google Analytics 4, via Tag Manager, mede visitas e etapas até o WhatsApp
         com autorização para análise. O Meta Pixel registra visitas públicas
         com autorização para publicidade, respeitando as restrições para serviços
-        financeiros. Eventos personalizados do formulário na Meta permanecem
+        financeiros. Com essa permissão, a página Saindo do Aluguel também sinaliza à Meta a conclusão do pedido (Lead), sem transmitir as respostas. Eventos personalizados do formulário na Meta permanecem
         desabilitados nesta etapa. Não enviamos os dados preenchidos no
         pré-diagnóstico a essas ferramentas. As escolhas anteriores à ativação
         não são reaproveitadas; você pode recusar ou retirar cada categoria.
