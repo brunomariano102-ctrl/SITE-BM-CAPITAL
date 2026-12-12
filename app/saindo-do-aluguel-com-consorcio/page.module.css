@@ -1,0 +1,160 @@
+.page {
+  background: #f7f4ee;
+  color: #172636;
+}
+
+.hero {
+  padding: 76px 0 58px;
+  background: #071827;
+  color: #f7f4ee;
+}
+
+.heroInner {
+  max-width: 900px;
+}
+
+.eyebrow {
+  color: #cba45e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.hero h1 {
+  max-width: 780px;
+  margin: 16px 0 20px;
+  font: normal clamp(40px, 7vw, 64px) / 1.12 Georgia, serif;
+}
+
+.hero p:not(.eyebrow) {
+  max-width: 760px;
+  color: #d4d9dd;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.contentSection {
+  padding: 56px 0;
+}
+
+.contentSection + .contentSection {
+  border-top: 1px solid #ded9d0;
+}
+
+.contentSection h2 {
+  margin: 0 0 18px;
+  font: normal clamp(28px, 4vw, 38px) / 1.25 Georgia, serif;
+}
+
+.contentSection p,
+.contentSection li {
+  max-width: 800px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  border-top: 2px solid #cba45e;
+  padding-top: 15px;
+  font-size: 13px;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #79551f;
+  font: normal 18px Georgia, serif;
+}
+
+.contactSection {
+  padding: 58px 0 68px;
+  background: #10283b;
+  color: #f7f4ee;
+}
+
+.contactSection h2 {
+  margin: 0 0 14px;
+  font: normal clamp(30px, 4vw, 40px) / 1.25 Georgia, serif;
+}
+
+.contactSection > div > p {
+  max-width: 760px;
+  color: #d4d9dd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.notice {
+  margin: 18px auto 0;
+  max-width: 760px;
+  color: #d4d9dd;
+  font-size: 12px !important;
+}
+
+.faq details {
+  max-width: 850px;
+  border-top: 1px solid #d8cbb4;
+  padding: 18px 4px;
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid #d8cbb4;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.faq details p {
+  margin: 12px 0 0;
+  color: #596771;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    padding: 48px 0 42px;
+  }
+
+  .hero p:not(.eyebrow) {
+    font-size: 15px;
+  }
+
+  .contentSection,
+  .contactSection {
+    padding: 42px 0;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .steps li {
+    padding-top: 11px;
+  }
+}

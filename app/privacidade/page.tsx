@@ -32,6 +32,10 @@ export default function Privacidade() {
         <strong>Versão:</strong> {PRIVACY_NOTICE_DISPLAY_VERSION}. Aviso aplicável ao
         site e aos canais de atendimento descritos abaixo.
       </p>
+      <p>
+        <strong>Aviso preliminar:</strong> a revisão jurídica profissional e a
+        formalização dos prazos de retenção e descarte ainda estão pendentes.
+      </p>
       <h2>1. Quem trata os dados</h2>
       <p>
         A {site.legalName}, CNPJ {site.cnpj}, com sede em {site.registeredAddress},
@@ -59,6 +63,15 @@ export default function Privacidade() {
         retorno independe do envio de mensagem pelo WhatsApp e não autoriza
         comunicações promocionais. Os campos do pedido de retorno não são
         enviados ao Meta Pixel ou ao Google Analytics.
+      </p>
+      <p>
+        Na página “Saindo do Aluguel com Consórcio”, o formulário solicita nome,
+        WhatsApp, cidade, tipo de imóvel, prazo (opcional), valor aproximado do
+        imóvel (opcional), entrada e parcela mensal. CPF e RG não são solicitados
+        nessa etapa. Depois de enviar, os dados são registrados no Datta CRM e
+        copiados para a planilha do Google Drive corporativo criada pela
+        integração do Datta. O envio é separado da abertura do WhatsApp: a
+        mensagem só é transmitida se você tocar em Enviar no próprio WhatsApp.
       </p>
       <p>
         Ao se inscrever para receber o checklist gratuito, você informa seu
@@ -93,6 +106,12 @@ export default function Privacidade() {
         autorização para futuras comunicações promocionais.
       </p>
       <p>
+        Para a página “Saindo do Aluguel com Consórcio”, a BM Capital usa Datta
+        CRM para receber e organizar as respostas e Google Planilhas para manter
+        a cópia automática da fila de captação na conta corporativa. O acesso
+        deve permanecer limitado às pessoas autorizadas para o atendimento.
+      </p>
+      <p>
         O preenchimento do formulário não autoriza o envio indiscriminado de
         dados a bancos, administradoras, seguradoras ou parceiros. Quando o
         andamento da solicitação exigir compartilhamento, a BM Capital deverá
@@ -103,20 +122,23 @@ export default function Privacidade() {
       </p>
       <h2>5. Armazenamento e retenção</h2>
       <p>
-        Os dados preenchidos no formulário de pré-diagnóstico não são enviados a um backend de
-        captação de leads da BM Capital nem gravados pelo formulário em um
-        histórico de consentimentos. Se você enviar a mensagem no WhatsApp, as
-        informações poderão integrar o histórico de atendimento. O controle
-        manual das escolhas está sendo organizado sob a coordenação do
-        responsável pela empresa, separado deste site.
+        No formulário geral de pré-diagnóstico do site, os dados ainda são
+        usados localmente para preparar a mensagem do WhatsApp. Já na página
+        “Saindo do Aluguel com Consórcio”, o envio é armazenado no Datta CRM e
+        copiado automaticamente para a planilha corporativa vinculada. A planilha
+        é um registro separado: apagar um lead do Datta não apaga a linha que já
+        foi exportada. O acesso e a retenção dessas duas cópias precisam ser
+        administrados pela BM Capital.
       </p>
       <p>
         As regras de retenção e descarte de registros, conversas e backups ainda
         precisam ser formalizadas. A hospedagem Vercel pode processar registros
         técnicos de acesso, como endereço IP, URL e informações do navegador,
         para entregar e proteger o site. O formulário não inclui os dados
-        preenchidos na URL das páginas da BM Capital. A futura integração com CRM exigirá atualização deste aviso
-        e controles próprios.
+        preenchidos na URL das páginas da BM Capital. O encaminhamento desses
+        leads ao CotaMembers ainda será feito por processo manual ou por agente
+        quando configurado; essa passagem entre CRMs não está automatizada nesta
+        publicação.
       </p>
       <h2>6. Direitos dos titulares</h2>
       <p>
