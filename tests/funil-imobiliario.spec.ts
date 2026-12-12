@@ -64,3 +64,13 @@ test("a landing não cria rolagem horizontal em largura estreita", async ({ page
   }));
   expect(widths.content).toBeLessThanOrEqual(widths.viewport);
 });
+
+test("link alternativo conserva UTMs sem repassar campos do visitante", async ({ page }) => {
+  await page.goto("/saindo-do-aluguel-com-consorcio?utm_source=ig&utm_medium=paid_social&utm_campaign=bm_saindo_aluguel_01&utm_content=video01&phone=000&fbclid=teste&utm_term=teste%40example.org");
+  const link = page.getByRole("link", { name: "abri-lo em outra aba" });
+  await expect(link).toHaveAttribute("href", /utm_content=video01/);
+  const url = new URL((await link.getAttribute("href"))!);
+  expect(Object.fromEntries(url.searchParams)).toEqual({
+    utm_source: "ig", utm_medium: "paid_social", utm_campaign: "bm_saindo_aluguel_01", utm_content: "video01"
+  });
+});

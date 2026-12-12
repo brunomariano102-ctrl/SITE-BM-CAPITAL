@@ -35,13 +35,15 @@ function prepareUrl() {
   // Campaign codes are allowlisted: never forward arbitrary UTMs, click IDs or form data.
   if (!attribution) {
     const query = new URLSearchParams(location.search);
-    const source = query.get("utm_source");
+    const raw = query.get("utm_source");
+    const source = raw === "ig" ? "instagram" : raw === "fb" ? "facebook" : raw;
     const medium = query.get("utm_medium");
     const campaign = query.get("utm_campaign");
     attribution = {
       source: source && ["instagram", "facebook", "google", "whatsapp"].includes(source) ? source : "other",
       medium: medium && ["paid_social", "cpc", "organic", "referral"].includes(medium) ? medium : "other",
-      campaign: campaign && ["bm_consorcios_01", "lancamento_trafego"].includes(campaign) ? campaign : "none",
+      campaign: location.pathname === housingPath && campaign === "bm_saindo_aluguel_01" ? campaign :
+        campaign && ["bm_consorcios_01", "lancamento_trafego"].includes(campaign) ? campaign : "none",
     };
   }
   // Vendor scripts may read the browser URL automatically. Remove query/hash first.
@@ -128,7 +130,7 @@ export function trackPage() {
   if (lastPage === key) return;
   lastPage = key;
   trackEvent("bm_page_view");
-  if (location.pathname === campaignPath) trackEvent("bm_campaign_view");
+  if (location.pathname === campaignPath || location.pathname === housingPath) trackEvent("bm_campaign_view");
 }
 
 export function dattaListener(frame: HTMLIFrameElement, form: URL) {
@@ -139,10 +141,17 @@ export function dattaListener(frame: HTMLIFrameElement, form: URL) {
         event.origin !== form.origin || event.data?.type !== "datta:form:submit" ||
         (event.data.formId != null && event.data.formId !== id)) return;
     completed = true;
-    if (location.pathname !== housingPath || !permittedEnvironment() || suspended ||
-        !readPreferences()?.advertising || !safeReferrer() || !/^\d{8,20}$/.test(pixelId) ||
-        !document.getElementById("bm-meta-pixel") || !window.fbq) return;
+    if (location.pathname !== housingPath || !permittedEnvironment() || suspended) return;
+    const prefs = readPreferences();
+    if (!prefs?.analytics && !prefs?.advertising) return;
     prepareUrl();
+    if (prefs.analytics) {
+      window.dataLayer ||= [];
+      window.dataLayer.push({ event: "bm_generate_lead", bm_analytics: true,
+        bm_advertising: prefs.advertising, bm_page_path: housingPath });
+    }
+    if (!prefs.advertising || !safeReferrer() || !/^\d{8,20}$/.test(pixelId) ||
+        !document.getElementById("bm-meta-pixel") || !window.fbq) return;
     window.fbq("trackSingle", pixelId, "Lead");
   };
 }

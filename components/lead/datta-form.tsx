@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dattaListener } from "../../lib/measurement/client";
 import styles from "./datta-form.module.css";
 
@@ -17,13 +17,17 @@ const UTM_KEYS = [
   "utm_id",
 ] as const;
 
-function createEmbedUrl() {
+function createFormUrls() {
   const url = new URL(DATTA_EMBED_URL);
+  const fallback = new URL(DATTA_PUBLIC_URL);
   const search = new URLSearchParams(window.location.search);
 
   for (const key of UTM_KEYS) {
     const value = search.get(key)?.trim();
-    if (value && value.length <= 160) url.searchParams.set(key, value);
+    if (value && value.length <= 160 && !/[@:/?#&=]|[\r\n]/.test(value)) {
+      url.searchParams.set(key, value);
+      fallback.searchParams.set(key, value);
+    }
   }
 
   // Keep campaign attribution while omitting query strings, cookies, click IDs,
@@ -38,11 +42,12 @@ function createEmbedUrl() {
     // A malformed referrer is not needed to receive the lead.
   }
 
-  return url.toString();
+  return { embed: url.toString(), fallback: fallback.toString() };
 }
 
 export function DattaForm() {
-  const [embedUrl, setEmbedUrl] = useState<string | null>(null);
+  const [urls, setUrls] = useState<ReturnType<typeof createFormUrls> | null>(null);
+  const embedUrl = urls?.embed;
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     if (!frame.current) return;
@@ -52,8 +57,9 @@ export function DattaForm() {
   }, [embedUrl]);
 
 
-  useEffect(() => {
-    setEmbedUrl(createEmbedUrl());
+  // Read the acquisition codes before consent effects sanitize the address.
+  useLayoutEffect(() => {
+    setUrls(createFormUrls());
   }, []);
 
   return (
@@ -73,7 +79,7 @@ export function DattaForm() {
       )}
       <p className={styles.fallback}>
         Se o formulário não aparecer, você pode{" "}
-        <a href={DATTA_PUBLIC_URL} target="_blank" rel="noopener noreferrer">
+        <a href={urls?.fallback ?? DATTA_PUBLIC_URL} target="_blank" rel="noopener noreferrer">
           abri-lo em outra aba
         </a>
         .
