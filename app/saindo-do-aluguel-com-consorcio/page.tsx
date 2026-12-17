@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "../../components/home/site-footer";
-import { SiteHeader } from "../../components/home/site-header";
+import { BrandLogo } from "../../components/brand-logo";
 import { DattaForm } from "../../components/lead/datta-form";
 import styles from "./page.module.css";
 
@@ -22,23 +22,37 @@ export const metadata: Metadata = {
 export default function SaindoDoAluguelComConsorcio() {
   return (
     <>
-      <SiteHeader home={false} />
       <main className={styles.page} id="inicio">
-        <section className={styles.hero}>
+        <section className={styles.hero} aria-labelledby="titulo">
           <div className={`wrap ${styles.heroInner}`}>
-            <p className={styles.eyebrow}>PLANEJAMENTO PARA MORAR</p>
-            <h1>Seu próximo endereço pode ser seu.</h1>
-            <p>
-              Quer sair do aluguel e comprar um imóvel para morar? A BM Capital
-              ajuda você a avaliar caminhos e a montar uma estratégia para a
-              compra. A conversa começa pelo imóvel que você procura, pelo prazo
-              e pelo que cabe no seu orçamento.
-            </p>
-            <div className={styles.actions}>
-              <a className="btn" href="#contato">
-                Solicite o contato de um especialista
+            <div className={styles.intro}>
+              <a href="/" aria-label="BM Capital início">
+                <BrandLogo className="brand" />
+              </a>
+              <p className={styles.eyebrow}>CONSÓRCIO IMOBILIÁRIO</p>
+              <h1 id="titulo">Seu próximo endereço pode ser seu.</h1>
+              <p className={styles.summary}>
+                Quer sair do aluguel? Conte qual imóvel procura e quanto pode
+                pagar por mês. Um especialista da BM Capital vai ajudar você a
+                avaliar se o consórcio cabe nos seus planos.
+              </p>
+              <a className={styles.back} href="#contato">
+                Solicite o contato de um especialista ↑
               </a>
             </div>
+            <div className={styles.contactSection} id="contato">
+              <DattaForm />
+            </div>
+            <p className={styles.notice}>
+              Ao enviar, os dados ficam registrados no Datta CRM e são copiados
+              para uma planilha corporativa criada pela integração do Datta.
+              Consulte o{" "}
+              <a href="/privacidade" target="_blank" rel="noopener noreferrer">
+                Aviso de Privacidade
+              </a>
+              . Depois do envio, você poderá abrir o WhatsApp com uma mensagem
+              preparada. Ela só será enviada se você tocar em Enviar.
+            </p>
           </div>
         </section>
 
@@ -88,29 +102,6 @@ export default function SaindoDoAluguelComConsorcio() {
                 prazo, o orçamento ou o objetivo mudar.
               </li>
             </ol>
-          </div>
-        </section>
-
-        <section className={styles.contactSection} id="contato">
-          <div className="wrap">
-            <h2>Solicite o contato de um especialista</h2>
-            <p>
-              Preencha o formulário para registrar seu pedido. Nome, WhatsApp,
-              cidade, objetivo, valor disponível para entrada e parcela mensal
-              são solicitados para o primeiro atendimento. O valor aproximado
-              do imóvel é opcional. Não pedimos CPF ou RG nesta etapa.
-            </p>
-            <DattaForm />
-            <p className={styles.notice}>
-              Ao enviar, os dados ficam registrados no Datta CRM e são copiados
-              para uma planilha corporativa criada pela integração do Datta.
-              Consulte o{" "}
-              <a href="/privacidade" target="_blank" rel="noopener noreferrer">
-                Aviso de Privacidade
-              </a>
-              . Depois do envio, você poderá abrir o WhatsApp com uma mensagem
-              preparada. Ela só será enviada se você tocar em Enviar.
-            </p>
           </div>
         </section>
 
