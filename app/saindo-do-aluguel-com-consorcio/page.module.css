@@ -4,40 +4,131 @@
 }
 
 .hero {
-  padding: 76px 0 58px;
-  background: #071827;
+  background: radial-gradient(ellipse at top left, #16364a, #071827 65%);
   color: #f7f4ee;
+  padding: clamp(16px, 4svh, 48px) 0;
 }
 
 .heroInner {
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-areas: "intro form" "intro notice";
+  gap: 16px clamp(32px, 6vw, 88px);
+}
+
+.intro {
+  grid-area: intro;
+  align-self: center;
 }
 
 .eyebrow {
-  color: #cba45e;
+  margin: 48px 0 16px;
+  color: #dfbb78;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.6px;
 }
 
 .hero h1 {
-  max-width: 780px;
-  margin: 16px 0 20px;
-  font: normal clamp(40px, 7vw, 64px) / 1.12 Georgia, serif;
+  margin: 0 0 20px;
+  font: normal clamp(40px, 4.6vw, 64px) / 1.1 Georgia, serif;
+  text-wrap: balance;
 }
 
-.hero p:not(.eyebrow) {
-  max-width: 760px;
+.summary {
+  margin: 0;
   color: #d4d9dd;
   font-size: 17px;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
-.hero .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
+.back {
+  display: none;
+}
+
+.contactSection {
+  grid-area: form;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 44px #0003;
+}
+
+.contactSection > div {
+  margin: 0;
+  max-width: none;
+  border: 0;
+}
+
+.contactSection iframe,
+.contactSection [role="status"] {
+  height: clamp(520px, calc(100svh - 160px), 700px);
+  min-height: 0;
+}
+
+.notice {
+  grid-area: notice;
+  margin: 0;
+  color: #d4d9dd;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.notice a,
+.back {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding: 0 0 32px;
+  }
+
+  .hero .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "form" "notice" "intro";
+    padding: 0;
+    max-width: 640px;
+  }
+
+  .contactSection {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .contactSection iframe,
+  .contactSection [role="status"] {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .notice,
+  .intro {
+    padding: 0 20px;
+  }
+
+  .intro {
+    margin-top: 16px;
+  }
+
+  .eyebrow {
+    margin-top: 24px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .summary {
+    font-size: 16px;
+  }
+
+  .back {
+    display: inline-block;
+    padding: 16px 0;
+    color: #dfbb78;
+  }
 }
 
 .contentSection {
@@ -82,31 +173,6 @@
   font: normal 18px Georgia, serif;
 }
 
-.contactSection {
-  padding: 58px 0 68px;
-  background: #10283b;
-  color: #f7f4ee;
-}
-
-.contactSection h2 {
-  margin: 0 0 14px;
-  font: normal clamp(30px, 4vw, 40px) / 1.25 Georgia, serif;
-}
-
-.contactSection > div > p {
-  max-width: 760px;
-  color: #d4d9dd;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.notice {
-  margin: 18px auto 0;
-  max-width: 760px;
-  color: #d4d9dd;
-  font-size: 12px !important;
-}
-
 .faq details {
   max-width: 850px;
   border-top: 1px solid #d8cbb4;
@@ -136,16 +202,7 @@
 }
 
 @media (max-width: 620px) {
-  .hero {
-    padding: 48px 0 42px;
-  }
-
-  .hero p:not(.eyebrow) {
-    font-size: 15px;
-  }
-
-  .contentSection,
-  .contactSection {
+  .contentSection {
     padding: 42px 0;
   }
 
