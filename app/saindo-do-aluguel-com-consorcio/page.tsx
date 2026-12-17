@@ -44,14 +44,9 @@ export default function SaindoDoAluguelComConsorcio() {
               <DattaForm />
             </div>
             <p className={styles.notice}>
-              Ao enviar, os dados ficam registrados no Datta CRM e são copiados
-              para uma planilha corporativa criada pela integração do Datta.
-              Consulte o{" "}
               <a href="/privacidade" target="_blank" rel="noopener noreferrer">
                 Aviso de Privacidade
               </a>
-              . Depois do envio, você poderá abrir o WhatsApp com uma mensagem
-              preparada. Ela só será enviada se você tocar em Enviar.
             </p>
           </div>
         </section>

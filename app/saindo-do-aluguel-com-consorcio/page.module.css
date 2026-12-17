@@ -4,7 +4,11 @@
 }
 
 .hero {
-  background: radial-gradient(ellipse at top left, #16364a, #071827 65%);
+  --house: url("/assets/campanha/casa-bm.webp");
+  background:
+    linear-gradient(180deg, #071827ad, #071827e6 65%, #071827f5),
+    var(--house) center / cover no-repeat,
+    #071827;
   color: #f7f4ee;
   padding: clamp(16px, 4svh, 48px) 0;
 }
@@ -47,6 +51,7 @@
 }
 
 .contactSection {
+  --form-height: clamp(520px, calc(100svh - 160px), 700px);
   grid-area: form;
   min-width: 0;
   border-radius: 18px;
@@ -55,6 +60,8 @@
 }
 
 .contactSection > div {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   max-width: none;
   border: 0;
@@ -62,12 +69,26 @@
 
 .contactSection iframe,
 .contactSection [role="status"] {
-  height: clamp(520px, calc(100svh - 160px), 700px);
+  height: var(--form-height);
   min-height: 0;
+}
+
+/* O Datta tem fundo próprio. A textura acompanha só a área do formulário. */
+.contactSection > div::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--form-height);
+  background: var(--house) center / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  mask-image: linear-gradient(black, #0004 38%, #0002 76%, #0009);
+  pointer-events: none;
 }
 
 .notice {
   grid-area: notice;
+  text-align: center;
   margin: 0;
   color: #d4d9dd;
   font-size: 12px;
@@ -82,6 +103,8 @@
 
 @media (max-width: 860px) {
   .hero {
+    background-position: center bottom;
+    background-size: 100% 100%, 100% auto;
     padding: 0 0 32px;
   }
 
@@ -93,14 +116,15 @@
   }
 
   .contactSection {
+    --form-height: 100svh;
     border-radius: 0;
     box-shadow: none;
   }
 
-  .contactSection iframe,
-  .contactSection [role="status"] {
-    height: 100vh;
-    height: 100svh;
+  @supports not (height: 100svh) {
+    .contactSection {
+      --form-height: 100vh;
+    }
   }
 
   .notice,
